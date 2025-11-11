@@ -1,0 +1,519 @@
+/* Modern fitness app styling with gym theme and glassmorphism */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@700;800;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Poppins', 'Inter', sans-serif;
+  --space-1: 4px; 
+  --space-2: 8px; 
+  --space-3: 12px; 
+  --space-4: 16px; 
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Gym/Fitness theme colors (dark) */
+  --bg: #0a0e1a;
+  --bg-secondary: #0f1420;
+  --panel: rgba(17, 24, 39, 0.75);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --fg: #f1f5f9;
+  --fg-muted: #94a3b8;
+  
+  /* Gym-inspired accent colors */
+  --primary: #ff6b35;
+  --primary-hover: #ff5722;
+  --primary-light: rgba(255, 107, 53, 0.1);
+  --accent: #ffd23f;
+  --accent-purple: #9d4edd;
+  --accent-cyan: #00d4ff;
+  --success: #06d6a0;
+  --danger: #ef233c;
+  --warning: #ffd23f;
+  
+  --input-bg: rgba(15, 23, 42, 0.6);
+  --input-border: rgba(255, 255, 255, 0.1);
+  --input-focus-border: rgba(255, 107, 53, 0.5);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 60px rgba(255, 107, 53, 0.2);
+}
+
+/* Light theme */
+:root[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg-secondary: #ffffff;
+  --panel: rgba(255, 255, 255, 0.9);
+  --panel-border: rgba(0, 0, 0, 0.08);
+  --fg: #0f172a;
+  --fg-muted: #64748b;
+  --primary: #ff6b35;
+  --primary-hover: #ff5722;
+  --primary-light: rgba(255, 107, 53, 0.08);
+  --input-bg: rgba(255, 255, 255, 0.8);
+  --input-border: rgba(0, 0, 0, 0.1);
+  --input-focus-border: rgba(255, 107, 53, 0.4);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.12);
+  --shadow-glow: 0 0 40px rgba(255, 107, 53, 0.1);
+}
+
+/* Animated gym-themed gradient background */
+body {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(255, 107, 53, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(157, 78, 221, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(255, 210, 63, 0.08) 0%, transparent 50%);
+  color: var(--fg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Add subtle texture overlay for gym feel */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.01) 2px, rgba(255,255,255,0.01) 4px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+:root[data-theme="light"] body {
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(255, 107, 53, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(157, 78, 221, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(255, 210, 63, 0.05) 0%, transparent 50%);
+}
+
+/* Glassmorphism card with gym vibe */
+.card {
+  background: var(--panel);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  padding: var(--space-6);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  position: relative;
+  overflow: hidden;
+  z-index: 2;
+}
+
+/* Top accent line with gym colors */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent), var(--accent-purple));
+}
+
+/* Subtle pattern overlay */
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.01) 10px, rgba(255,255,255,0.01) 20px);
+  pointer-events: none;
+}
+
+/* Form layout */
+.stack { 
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  position: relative;
+  z-index: 3;
+}
+
+/* Utility: tighter vertical spacing for compact forms */
+.form-tight {
+  gap: 16px !important;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.form-grid > div {
+  display: flex;
+  flex-direction: column;
+  min-height: 100px; /* Ensure consistent height for error messages */
+}
+
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Typography with gym-style headings */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: 2.25rem;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 50%, var(--accent-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-6);
+  text-align: center;
+  position: relative;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 2px;
+}
+
+/* Form elements */
+label {
+  font-weight: 600;
+  font-size: 0.75rem;
+  /* Use flex so label text and small asterisk align naturally and occupy fixed height */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px; /* nudged down slightly so inputs sit a bit lower */
+  margin-bottom: var(--space-2);
+  color: var(--fg);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+label small {
+  color: var(--primary);
+  margin-left: 2px;
+  font-weight: 800;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--input-bg);
+  backdrop-filter: blur(10px);
+  color: var(--fg);
+  border: 2px solid var(--input-border);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-family: var(--font-sans);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 500;
+}
+
+input::placeholder {
+  color: var(--fg-muted);
+  opacity: 0.6;
+}
+
+input:hover, select:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--input-bg);
+  box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1),
+              0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+input[aria-invalid="true"], select[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+/* Checkbox styling */
+input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  accent-color: var(--primary);
+}
+
+.inline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--primary-light);
+  border-radius: 12px;
+  border: 2px solid rgba(255, 107, 53, 0.2);
+  transition: all 0.2s ease;
+}
+
+.inline:hover {
+  background: rgba(255, 107, 53, 0.15);
+  border-color: rgba(255, 107, 53, 0.3);
+  transform: translateX(4px);
+}
+
+.inline label {
+  margin: 0;
+  cursor: pointer;
+  font-weight: 600;
+  text-transform: none;
+  font-size: 0.95rem;
+}
+
+/* Error messages */
+.error {
+  color: var(--danger);
+  font-size: 0.825rem;
+  font-weight: 600;
+  margin-top: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px; /* Reserve space for error messages */
+}
+
+.error::before {
+  content: '⚠';
+  font-size: 0.9rem;
+}
+
+/* Placeholder for error messages to maintain layout */
+.error-placeholder {
+  min-height: 24px;
+  margin-top: var(--space-2);
+}
+
+small {
+  color: var(--fg-muted);
+  font-size: 0.8rem;
+  margin-top: var(--space-2);
+  display: block;
+  font-weight: 500;
+}
+
+/* Gym-style powerful buttons */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 18px 32px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, var(--primary) 0%, #ff5722 100%);
+  color: white;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.6s;
+}
+
+button::after {
+  content: '💪';
+  margin-left: 8px;
+  font-size: 1.1rem;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(255, 107, 53, 0.5);
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+button:active {
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.2);
+}
+
+button[type="button"] {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--panel-border);
+  color: var(--fg);
+  box-shadow: none;
+  font-weight: 700;
+  padding: 12px 24px;
+  width: auto;
+  font-size: 0.9rem;
+}
+
+button[type="button"]::after {
+  content: '';
+  margin: 0;
+}
+
+button[type="button"]:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Navigation with gym theme */
+nav {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 10;
+}
+
+nav a {
+  color: var(--fg);
+  text-decoration: none;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+nav a:hover {
+  background: rgba(255, 107, 53, 0.1);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 70%;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 2px;
+  transition: transform 0.2s ease;
+}
+
+nav a:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* Utility classes */
+.text-center { text-align: center; }
+.mt-4 { margin-top: var(--space-4); }
+.mb-4 { margin-bottom: var(--space-4); }
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.card {
+  animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Select dropdown arrow */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ff6b35' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Scrollbar styling with gym colors */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary), var(--accent-purple));
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--primary-hover), var(--accent-purple));
+}

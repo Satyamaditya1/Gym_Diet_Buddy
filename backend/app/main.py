@@ -6,14 +6,14 @@ from app.api import auth
 
 app = FastAPI(title="Fitness Tracker API")
 
-app.include_router(auth.router)
+app.include_router(auth.router, prefix="/api")
 # Create all tables
 models.Base.metadata.create_all(bind=engine)
 
 # Allow frontend to connect
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=["http://localhost:5173"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
