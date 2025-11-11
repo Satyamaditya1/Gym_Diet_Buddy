@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useAuth } from "../context/AuthContext";
 import styles from "../styles/Login.module.css";
 
 const phoneRegex = /^\+?[1-9]\d{7,14}$/;
@@ -21,6 +22,7 @@ const schema = z.object({
 
 export default function Login() {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const {
     register,
     handleSubmit,
@@ -28,27 +30,12 @@ export default function Login() {
   } = useForm({ resolver: zodResolver(schema) });
 
   const onSubmit = async (data) => {
-    try {
-      const res = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        alert(err.detail ?? "Login failed");
-        return;
-      }
-      const body = await res.json();
-      // backend returns access_token
-      if (body.access_token) {
-        localStorage.setItem("token", body.access_token);
-      }
-      // optionally store user id/name
-      if (body.user_id) localStorage.setItem("user_id", body.user_id);
-      navigate("/");
-    } catch (e) {
-      alert("Network error. Please try again.");
+    const result = await login(data.identifier, data.password);
+    
+    if (result.success) {
+      navigate("/dashboard");
+    } else {
+      alert(result.error || "Login failed");
     }
   };
 

@@ -32,11 +32,28 @@ class UserLogin(BaseModel):
 class UserResponse(BaseModel):
     id: str
     first_name: str
+    last_name: str | None
     phone: str
     email: str | None
+    age: int
+    gender: str
+    height_cm: float
+    weight_kg: float
+    fitness_goal: str
+    is_vegetarian: bool
     
     class Config:
         from_attributes = True
+
+class UserUpdate(BaseModel):
+    first_name: str | None = None
+    last_name: str | None = None
+    age: int | None = None
+    gender: str | None = None
+    height_cm: float | None = None
+    weight_kg: float | None = None
+    fitness_goal: str | None = None
+    is_vegetarian: bool | None = None
 
 # Registration endpoint
 @router.post("/register", response_model=UserResponse)
@@ -74,8 +91,15 @@ def register(user_data: UserRegister, db: Session = Depends(get_db)):
     return UserResponse(
         id=str(new_user.id),
         first_name=new_user.first_name,
+        last_name=new_user.last_name,
         phone=new_user.phone,
-        email=new_user.email
+        email=new_user.email,
+        age=new_user.age,
+        gender=new_user.gender,
+        height_cm=new_user.height_cm,
+        weight_kg=new_user.weight_kg,
+        fitness_goal=new_user.fitness_goal,
+        is_vegetarian=new_user.is_vegetarian
     )
 
 # Login endpoint
@@ -106,6 +130,56 @@ def get_my_profile(current_user: User = Depends(get_current_user)):
     return UserResponse(
         id=str(current_user.id),
         first_name=current_user.first_name,
+        last_name=current_user.last_name,
         phone=current_user.phone,
-        email=current_user.email
+        email=current_user.email,
+        age=current_user.age,
+        gender=current_user.gender,
+        height_cm=current_user.height_cm,
+        weight_kg=current_user.weight_kg,
+        fitness_goal=current_user.fitness_goal,
+        is_vegetarian=current_user.is_vegetarian
+    )
+
+
+@router.put("/me", response_model=UserResponse)
+def update_my_profile(
+    update_data: UserUpdate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Update current user's profile (requires authentication)"""
+    # Update only provided fields
+    if update_data.first_name is not None:
+        current_user.first_name = update_data.first_name
+    if update_data.last_name is not None:
+        current_user.last_name = update_data.last_name
+    if update_data.age is not None:
+        current_user.age = update_data.age
+    if update_data.gender is not None:
+        current_user.gender = update_data.gender
+    if update_data.height_cm is not None:
+        current_user.height_cm = update_data.height_cm
+    if update_data.weight_kg is not None:
+        current_user.weight_kg = update_data.weight_kg
+    if update_data.fitness_goal is not None:
+        current_user.fitness_goal = update_data.fitness_goal
+    if update_data.is_vegetarian is not None:
+        current_user.is_vegetarian = update_data.is_vegetarian
+    
+    db.commit()
+    db.refresh(current_user)
+    
+    return UserResponse(
+        id=str(current_user.id),
+        first_name=current_user.first_name,
+        last_name=current_user.last_name,
+        phone=current_user.phone,
+        email=current_user.email,
+        age=current_user.age,
+        gender=current_user.gender,
+        height_cm=current_user.height_cm,
+        weight_kg=current_user.weight_kg,
+        fitness_goal=current_user.fitness_goal,
+        is_vegetarian=current_user.is_vegetarian
     )
